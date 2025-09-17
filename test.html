@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counter Tests</title>
+</head>
+<body>
+  <main>
+    <h1>Counter Model Tests</h1>
+    <p>Open the browser console to see assertion results.</p>
+  </main>
+
+  <!-- App logic under test -->
+  <script src="script.js"></script>
+
+  <!-- Inline test code -->
+  <script>
+    // Create an instance using the same factory as the app
+    const model = createCounterModel(0);
+
+    // Assertions
+    console.assert(model.getValue() === 0, 'Initial value should be 0');
+
+    model.increment();
+    console.assert(model.getValue() === 1, 'Increment should increase value to 1');
+
+    model.increment();
+    console.assert(model.getValue() === 2, 'Second increment should increase value to 2');
+
+    model.reset();
+    console.assert(model.getValue() === 0, 'Reset should set value to 0');
+
+    console.log('All assertions executed. If no errors above, tests passed.');
+  </script>
+</body>
+</html>
+
+
